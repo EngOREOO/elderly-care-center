@@ -1,0 +1,116 @@
+/* Elderly Care Center — all text/background pairs meet WCAG AA (>= 4.5:1) */
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --ink: #1f2933;        /* 14.9:1 on white */
+  --muted: #4b5563;      /*  7.6:1 on white */
+  --line: #d9dee5;
+  --brand: #0f5c4d;      /* 7.9:1 with white text */
+  --brand-soft: #e3f1ed;
+  --primary: #1d4ed8;    /* 6.7:1 with white text */
+  --danger: #b42318;     /* 6.0:1 on white */
+  --focus: #f59e0b;
+  --radius: 10px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-size: 15px; line-height: 1.5; }
+a { color: var(--primary); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 8px 12px; z-index: 10; }
+.skip:focus { left: 8px; }
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 14px 24px; background: var(--brand); color: #fff;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; }
+.tagline { margin: 0; font-size: 14px; color: #e3f1ed; }  /* 6.8:1 on brand */
+
+.layout { display: grid; grid-template-columns: 250px 1fr; min-height: calc(100vh - 56px); }
+.sidebar { background: var(--surface); border-right: 1px solid var(--line); padding: 16px 10px; }
+.sidebar ul { list-style: none; margin: 0 0 14px; padding: 0; }
+.sidebar ul + ul { border-top: 1px solid var(--line); padding-top: 14px; }
+.sidebar a {
+  display: block; padding: 8px 12px; border-radius: 8px;
+  color: var(--ink); text-decoration: none; font-weight: 500;
+}
+.sidebar a:hover { background: var(--bg); }
+.sidebar a[aria-current="page"] { background: var(--brand-soft); color: var(--brand); font-weight: 700; }
+
+main { padding: 24px 28px 48px; min-width: 0; }
+h1 { margin: 0 0 4px; font-size: 24px; }
+.sub { margin: 0 0 20px; color: var(--muted); }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 24px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+.card .label { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; margin: 0; }
+.card .value { font-size: 30px; font-weight: 700; margin: 4px 0 0; }
+.card .value small { font-size: 15px; color: var(--muted); font-weight: 500; }
+
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; }
+section.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; overflow-x: auto; }
+section.panel h2 { font-size: 16px; margin: 0 0 10px; }
+section.panel details summary { cursor: pointer; color: var(--primary); font-size: 14px; margin-top: 10px; }
+pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+
+.toolbar { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+.toolbar input[type="search"] { flex: 1; min-width: 200px; max-width: 360px; }
+.count { color: var(--muted); font-size: 14px; }
+
+.table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+thead th { background: #f8fafc; color: var(--muted); font-weight: 600; position: sticky; top: 0; }
+tbody tr:hover { background: #f8fafc; }
+td { vertical-align: middle; }
+td.row-actions { text-align: right; }
+td.row-actions .btn + .btn { margin-left: 6px; }
+main:focus { outline: none; }
+.pill { display: inline-block; padding: 1px 9px; border-radius: 99px; font-size: 13px; font-weight: 600; }
+.pill.Active { background: #dcfce7; color: #14532d; }
+.pill.Hospitalized { background: #fef3c7; color: #78350f; }
+.pill.Discharged { background: #e5e7eb; color: #374151; }
+
+.btn {
+  font: inherit; font-weight: 600; border-radius: 8px; padding: 7px 14px; cursor: pointer;
+  border: 1px solid transparent;
+}
+.btn.primary { background: var(--primary); color: #fff; }
+.btn.primary:hover { background: #1e40af; }
+.btn.ghost { background: var(--surface); border-color: var(--line); color: var(--ink); }
+.btn.ghost:hover { background: var(--bg); }
+.btn.small { padding: 3px 10px; font-size: 13px; }
+.btn.danger { background: var(--surface); color: var(--danger); border-color: #f1c4bf; }
+.btn.danger:hover { background: #fef3f2; }
+
+input, select, textarea {
+  font: inherit; color: var(--ink); background: var(--surface);
+  border: 1px solid #8a94a3; border-radius: 8px; padding: 7px 10px; width: 100%;
+}
+
+dialog { border: none; border-radius: 14px; padding: 0; width: min(560px, 94vw); box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+dialog::backdrop { background: rgba(15, 23, 42, .45); }
+dialog form { padding: 22px 24px; }
+dialog h2 { margin: 0 0 16px; font-size: 19px; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+.fields label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.fields .req::after { content: " *"; color: var(--danger); }
+.actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.error { color: var(--danger); background: #fef3f2; border-radius: 8px; padding: 8px 12px; margin: 14px 0 0; }
+
+.toast {
+  position: fixed; bottom: 20px; right: 20px; background: var(--ink); color: #fff;
+  padding: 10px 16px; border-radius: 8px; opacity: 0; transform: translateY(10px); transition: .2s; pointer-events: none;
+}
+.toast.show { opacity: 1; transform: none; }
+
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { border-right: none; border-bottom: 1px solid var(--line); }
+  .fields { grid-template-columns: 1fr; }
+  .tagline { display: none; }
+}
